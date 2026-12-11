@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f7efdc" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Mel Gamelas" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <title>Mel Gamelas — Catálogo</title>
+    <style>
+      :root {
+        /* Identidade visual da foto "Uma só florada" (GAMELAS do Piauí):
+           fundo creme, marrom escuro serifado, dourado do mel e um toque
+           de verde da folhagem. A identidade fica sempre clara. */
+        --serif: Georgia, "Times New Roman", "DejaVu Serif", serif;
+        --bg: #f7efdc;
+        --surface: #fffaf0;
+        --surface-2: #f3e6c8;
+        --ink: #3a2415;
+        --ink-soft: #6b4c2e;
+        --amber: #e8a91c;
+        --amber-deep: #b97a0e;
+        --brown: #3a2415;
+        --brown-deep: #2a1a0c;
+        --green: #5c7a3a;
+        --wa: #1faa55;
+        --wa-deep: #128c46;
+        --line: #e3d3ae;
+        --chip-bg: #f3e6c8;
+        --shadow: 0 10px 30px rgba(58, 36, 21, 0.10);
+        --hero-ink: #3a2415;
+        --hero-soft: #6b4c2e;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), a.btn { min-height: 2.25rem; }
+
+      .hero {
+        background: var(--bg);
+        color: var(--hero-ink);
+        padding: 1.4rem 1.1rem 1.6rem;
+        text-align: center;
+      }
+      .hero-inner { max-width: 68rem; margin: 0 auto; }
+      .hero-banner { margin: 0 auto 1.1rem; max-width: 30rem; }
+      .hero-banner img {
+        display: block; width: 100%; height: auto;
+        border-radius: 18px;
+        box-shadow: 0 14px 34px rgba(58, 36, 21, 0.20);
+        border: 1px solid var(--line);
+      }
+      .hero h1 {
+        font-family: var(--serif);
+        font-size: clamp(2.1rem, 8vw, 3.4rem);
+        line-height: 1.05;
+        letter-spacing: 0.01em;
+        margin: 0 0 0.55rem;
+        color: var(--brown);
+      }
+      .hero h1 .amp { color: var(--amber-deep); }
+      .hero p.lede {
+        margin: 0 auto 1rem;
+        font-size: clamp(1rem, 3.8vw, 1.2rem);
+        line-height: 1.45;
+        color: var(--hero-soft);
+        max-width: 34rem;
+      }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; justify-content: center; }
+      .hero-meta .tag {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--ink);
+        font-size: 0.88rem; font-weight: 600;
+        padding: 0.5rem 0.8rem; border-radius: 999px;
+        text-decoration: none; min-height: 2.25rem;
+      }
+
+      .toolbar {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: 0.8rem 1.1rem 0.7rem;
+      }
+      .toolbar-inner { max-width: 68rem; margin: 0 auto; }
+      .search-wrap { position: relative; }
+      .search-wrap svg { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+      #search {
+        width: 100%;
+        font: inherit; font-size: 1rem;
+        padding: 0.8rem 1rem 0.8rem 2.6rem;
+        border-radius: 12px;
+        border: 2px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        min-height: 3rem;
+      }
+      #search:focus { outline: none; border-color: var(--amber); }
+      #search::placeholder { color: var(--ink-soft); }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
+      .chip {
+        font: inherit; font-size: 0.92rem; font-weight: 700;
+        padding: 0.55rem 0.95rem;
+        border-radius: 999px;
+        border: 2px solid var(--line);
+        background: var(--chip-bg);
+        color: var(--ink);
+        cursor: pointer; min-height: 2.75rem;
+      }
+      .chip[aria-pressed="true"] { background: var(--brown); border-color: var(--brown); color: #fff; }
+
+      .install-card {
+        background: var(--brown);
+        color: #f3ddae;
+        border-radius: 14px;
+        padding: 1rem 1.05rem 1.05rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 1rem;
+        display: flex; gap: 0.9rem; align-items: flex-start;
+      }
+      .install-card[hidden] { display: none; }
+      .install-card .install-icon {
+        flex: none; width: 3rem; height: 3rem; border-radius: 10px;
+        background: rgba(255,255,255,0.10);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .install-card .install-icon img { width: 2.2rem; height: 2.2rem; border-radius: 6px; display: block; }
+      .install-card h2 { margin: 0 0 0.25rem; font-family: var(--serif); font-size: 1.08rem; font-weight: 800; color: #fff; line-height: 1.3; }
+      .install-card p { margin: 0 0 0.75rem; font-size: 0.94rem; line-height: 1.5; color: #e6cf9e; }
+      .install-card p:last-child { margin-bottom: 0; }
+      .install-btn {
+        font: inherit; font-size: 1rem; font-weight: 800;
+        display: inline-flex; align-items: center; gap: 0.55rem;
+        background: var(--amber); color: #3a2415;
+        border: none; border-radius: 12px;
+        padding: 0.8rem 1.15rem; min-height: 3.2rem;
+        cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,0.35);
+      }
+      .install-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.35); }
+      .install-btn[hidden] { display: none; }
+      .install-panel { margin: 0.6rem 0 0; padding: 0.9rem 1rem; background: rgba(0,0,0,0.30); border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; }
+      .install-panel[hidden] { display: none; }
+      .install-panel h3 { margin: 0 0 0.5rem; font-size: 0.98rem; color: #fff; }
+      .install-panel ol { margin: 0; padding-left: 1.15rem; font-size: 0.93rem; line-height: 1.6; color: #f3ddae; }
+      .install-panel ol li { margin-bottom: 0.3rem; }
+      .install-panel ol li strong { color: #fff; }
+      .install-panel .close-panel {
+        margin-top: 0.7rem; background: transparent; color: #f3ddae;
+        border: 1px solid rgba(255,255,255,0.4); border-radius: 999px;
+        padding: 0.45rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+      }
+      .hero-install {
+        font: inherit; font-size: 0.92rem; font-weight: 800;
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        background: var(--amber); color: #3a2415;
+        border: none; border-radius: 999px;
+        padding: 0.55rem 1rem; min-height: 2.75rem; cursor: pointer;
+      }
+      .hero-install[hidden] { display: none; }
+
+      main { max-width: 68rem; margin: 0 auto; padding: 1.2rem 1.1rem 2.5rem; }
+      .how {
+        display: flex; gap: 0.7rem; align-items: flex-start;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 6px solid var(--green);
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 1.4rem;
+      }
+      .how p { margin: 0; font-size: 0.98rem; line-height: 1.5; }
+      .how strong { font-weight: 800; }
+      .cat-title {
+        font-family: var(--serif);
+        font-size: 1.55rem; font-weight: 800;
+        margin: 1.8rem 0 0.9rem;
+        display: flex; align-items: baseline; gap: 0.6rem;
+      }
+      .cat-title:first-of-type { margin-top: 0.4rem; }
+      .cat-title .count { font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
+      .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+      @media (min-width: 34rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 62rem) { .grid { grid-template-columns: repeat(3, 1fr); } }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: flex; flex-direction: column;
+      }
+      .card figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); }
+      .card figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .card-body { padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+      .card h3 { margin: 0; font-family: var(--serif); font-size: 1.18rem; font-weight: 800; line-height: 1.25; }
+      .card .desc { margin: 0; font-size: 0.94rem; line-height: 1.5; color: var(--ink-soft); }
+      .card .ask { margin: 0; font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); }
+      .price { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+      .price .old { color: var(--ink-soft); text-decoration: line-through; font-size: 0.92rem; margin-right: 0.35rem; }
+      .price .now { font-weight: 800; color: var(--amber-deep); }
+      .price-list { margin: 0; display: grid; gap: 0.25rem; font-size: 0.95rem; line-height: 1.4; }
+      .price-list .row { display: flex; justify-content: space-between; gap: 0.5rem; }
+      .price-list .row .sz { font-weight: 700; }
+      .price-list .old { color: var(--ink-soft); text-decoration: line-through; font-size: 0.88rem; margin-right: 0.3rem; }
+      .price-list .now { font-weight: 800; color: var(--amber-deep); }
+      .portions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: auto; }
+      .portions.two { grid-template-columns: repeat(2, 1fr); }
+      .portions.single { grid-template-columns: 1fr; }
+      .portion {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem;
+        background: var(--wa);
+        color: #fff; text-decoration: none;
+        border-radius: 12px;
+        padding: 0.65rem 0.25rem;
+        min-height: 3.6rem;
+        box-shadow: 0 4px 0 var(--wa-deep);
+      }
+      .portion:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--wa-deep); }
+      .portion .g { font-size: 1.22rem; font-weight: 800; line-height: 1; }
+      .portion .lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.92; }
+      .empty {
+        display: none;
+        text-align: center; padding: 2.5rem 1rem;
+        color: var(--ink-soft); font-size: 1rem; line-height: 1.5;
+      }
+      .empty.show { display: block; }
+      .empty strong { color: var(--ink); display: block; font-size: 1.15rem; margin-bottom: 0.3rem; }
+
+      footer {
+        background: var(--brown-deep);
+        color: #f3ddae;
+        padding: 2rem 1.1rem 2.4rem;
+        margin-top: 1rem;
+      }
+      .footer-inner { max-width: 68rem; margin: 0 auto; }
+      footer h2 { font-family: var(--serif); font-size: 1.7rem; margin: 0 0 0.4rem; color: #fff; }
+      footer p { margin: 0 0 1rem; line-height: 1.55; color: #e6cf9e; max-width: 36rem; }
+      .footer-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+      .footer-actions a {
+        display: inline-flex; align-items: center; gap: 0.55rem;
+        text-decoration: none; font-weight: 700; font-size: 1rem;
+        padding: 0.8rem 1.15rem; border-radius: 12px; min-height: 3.2rem;
+      }
+      .footer-actions .wa-btn { background: var(--wa); color: #fff; box-shadow: 0 4px 0 var(--wa-deep); }
+      .footer-actions .ig-btn { background: rgba(255,255,255,0.10); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+
+      .fab {
+        position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 30;
+        width: 3.7rem; height: 3.7rem; border-radius: 50%;
+        background: var(--wa); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.30);
+        text-decoration: none;
+      }
+      .fab:active { background: var(--wa-deep); }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <figure class="hero-banner">
+          <img src="assets/img/banner-identidade.jpg" alt="GAMELAS do Piauí — Uma só florada. Apicultor com as abelhas e três potes de mel da florada de Marmeleiro" width="620" height="1094" />
+        </figure>
+        <h1>Uma só florada.</h1>
+        <p class="lede">Origem, pureza e sabor do Piauí. Um mel especial, com identidade natural e autêntica.</p>
+        <div class="hero-meta">
+          <a class="tag" href="https://www.instagram.com/ruygameleira/" target="_blank" rel="noopener" aria-label="Instagram do Mel Gamelas">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            @ruygameleira
+          </a>
+          <a class="tag" href="https://wa.me/556184131616?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener">
+            WhatsApp — (61) 8413-1616
+          </a>
+          <button type="button" class="hero-install js-install-btn">
+            Instalar o app
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="toolbar-inner">
+        <div class="search-wrap">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="search" type="search" placeholder="Buscar produto… ex.: mel cremoso, cera, presente" aria-label="Buscar produto" autocomplete="off" />
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+      </div>
+    </div>
+
+    <main>
+      <section class="install-card" id="installCard" aria-label="Instalar o aplicativo do catálogo">
+        <div class="install-icon"><img src="assets/icon-192.png" alt="" width="192" height="192" /></div>
+        <div>
+          <h2>Instale o catálogo no seu celular</h2>
+          <p>Adicione o atalho do Mel Gamelas à tela inicial e abra o catálogo como um aplicativo, sem precisar procurar o link de novo. A instalação só acontece se você tocar no botão e confirmar.</p>
+          <button type="button" class="install-btn js-install-btn" id="installBtn">
+            Instalar o app
+          </button>
+          <div class="install-panel" id="installPanel" hidden>
+            <h3>Como instalar no seu celular</h3>
+            <ol id="installSteps">
+              <li data-browser="android-chrome"><strong>Chrome no Android:</strong> toque no menu <strong>⋮</strong> do navegador e depois em <strong>“Instalar app”</strong> ou <strong>“Adicionar à tela inicial”</strong>.</li>
+              <li data-browser="samsung"><strong>Samsung Internet:</strong> toque no menu e depois em <strong>“Adicionar página à tela inicial”</strong>.</li>
+              <li data-browser="ios"><strong>iPhone (Safari):</strong> toque em <strong>Compartilhar</strong> (o quadrado com a seta para cima) e depois em <strong>“Adicionar à Tela de Início”</strong>.</li>
+              <li data-browser="desktop"><strong>Computador (Chrome/Edge):</strong> clique no ícone de instalar na barra de endereço do navegador.</li>
+            </ol>
+            <button type="button" class="close-panel" id="closePanel">Fechar</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="how">
+        <p><strong>Como pedir:</strong> escolha o produto, toque no tamanho — ou em <strong>Pedir</strong> nos produtos de preço único — e o WhatsApp abre com a mensagem do pedido já pronta. É só enviar.</p>
+      </div>
+
+      <div id="catalog"></div>
+      <div class="empty" id="empty">
+        <strong>Nenhum produto encontrado</strong>
+        Tente buscar por outro nome, como “mel”, “cera” ou “presente”.
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <h2>Faça seu pedido</h2>
+        <p>Fale direto com o Apiário Mel Gamelas do Piauí pelo WhatsApp para pedir, tirar dúvidas ou combinar a entrega.</p>
+        <div class="footer-actions">
+          <a class="wa-btn" href="https://wa.me/556184131616?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener">
+            WhatsApp — (61) 8413-1616
+          </a>
+          <a class="ig-btn" href="https://www.instagram.com/ruygameleira/" target="_blank" rel="noopener">
+            @ruygameleira
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <a class="fab" href="https://wa.me/556184131616?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Falar com o Mel Gamelas no WhatsApp">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+    </a>
+
+    <script>
+      var WHATS = "556184131616";
+
+      var CATEGORIES = [
+        { id: "meis", label: "Méis" },
+        { id: "castanhas", label: "Méis com castanhas" },
+        { id: "cera", label: "Cera" },
+        { id: "colmeia", label: "Outros produtos da colmeia" },
+        { id: "presentes", label: "Presentes" }
+      ];
+
+      // Preços conforme as fotos enviadas por Mauro (o segundo valor de cada
+      // foto estava riscado = preço antigo). Só os produtos abaixo mostram
+      // preço; Mel cremoso cru e Potes de mel para presente não têm preço.
+      var PRODUCTS = [
+        { name: "Mel da florada de Marmeleiro", cat: "meis", img: "mel-artesanal", desc: "Mel da florada de Marmeleiro — o verdadeiro sabor da Caatinga. Pagamento à vista.", sizes: [
+          { label: "280 g", price: "R$ 20,00", old: "R$ 25,00" },
+          { label: "500 g", price: "R$ 35,00", old: "R$ 40,00" },
+          { label: "1 kg", price: "R$ 60,00", old: "R$ 70,00" }
+        ] },
+        { name: "Mel cremoso cru", cat: "meis", img: "mel-cremoso", desc: "O mel cremoso que vicia na primeira colherada.", sizes: ["250 g", "500 g", "1 kg"] },
+        { name: "Caixinha com 50 sachês de mel", cat: "meis", img: "caixinha-saches", desc: "Caixinha com 50 sachês de mel, prática para o dia a dia.", unit: true, price: "R$ 40,00" },
+        { name: "Mel com nozes e castanhas", cat: "castanhas", img: "mel-nozes-castanhas", desc: "Composto de mel com nozes & castanhas trituradas: a cremosidade do mel com a crocância natural das castanhas.", sizes: [
+          { label: "250 g", price: "R$ 40,00", old: "R$ 45,00" },
+          { label: "500 g", price: "R$ 40,00", old: "R$ 45,00" },
+          { label: "1 kg", price: "R$ 40,00", old: "R$ 45,00" }
+        ] },
+        { name: "Mel e castanhas inteiras", cat: "castanhas", img: "mel-castanhas-inteiras", desc: "A união perfeita do mel puro com castanhas inteiras e crocantes.", sizes: [
+          { label: "250 g", price: "R$ 40,00", old: "R$ 45,00" },
+          { label: "500 g", price: "R$ 40,00", old: "R$ 45,00" },
+          { label: "1 kg", price: "R$ 40,00", old: "R$ 45,00" }
+        ] },
+        { name: "Cera de abelha alveolada", cat: "cera", img: "cera-abelha", desc: "Cera de abelha alveolada, direto do apiário.", unit: true, price: "R$ 85,00" },
+        { name: "Mel com Própolis", cat: "colmeia", img: "mel-propolis", desc: "Mel com própolis, pote de 240 ml.", sizes: [
+          { label: "240 ml", price: "R$ 35,00", old: "R$ 40,00" }
+        ] },
+        { name: "Pólen de abelha Apis", cat: "colmeia", img: "polen-abelha", desc: "Pólen de abelha Apis, direto da colmeia.", unit: true, price: "R$ 45,00", old: "R$ 50,00" },
+        { name: "Potes de mel para presente", cat: "presentes", img: "potes-presente", desc: "Um presente doce, delicado e especial — ideal para lembranças, mimos e presentes com charme.", sizes: ["40 ml", "200 ml"] }
+      ];
+
+      function sizeLabel(s) { return typeof s === "string" ? s : s.label; }
+      function sizePrice(s) { return typeof s === "string" ? null : s.price; }
+
+      function waLink(product, size) {
+        var label = sizeLabel(size);
+        var price = sizePrice(size);
+        var msg = "Olá! Gostaria de fazer um pedido de " + label + " de " + product + (price ? " — " + price : "") + ".";
+        return "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
+      }
+      function waUnitLink(product, price) {
+        var msg = "Olá! Gostaria de fazer um pedido de " + product + (price ? " — " + price : "") + ".";
+        return "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
+      }
+      function priceHTML(price, old) {
+        var html = "";
+        if (old) html += '<span class="old">de ' + old + '</span>';
+        html += '<span class="now">' + (old ? "por " : "") + price + '</span>';
+        return html;
+      }
+      function normalize(s) {
+        return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+
+      var catalog = document.getElementById("catalog");
+      var emptyEl = document.getElementById("empty");
+      var chipsEl = document.getElementById("chips");
+      var activeCat = "todos";
+      var query = "";
+
+      var sections = {};
+      CATEGORIES.forEach(function (cat) {
+        var sec = document.createElement("section");
+        sec.setAttribute("aria-label", cat.label);
+        var items = PRODUCTS.filter(function (p) { return p.cat === cat.id; });
+        var h = document.createElement("h2");
+        h.className = "cat-title";
+        h.appendChild(document.createTextNode(cat.label));
+        var count = document.createElement("span");
+        count.className = "count";
+        count.textContent = items.length + (items.length === 1 ? " produto" : " produtos");
+        h.appendChild(count);
+        sec.appendChild(h);
+        var grid = document.createElement("div");
+        grid.className = "grid";
+        items.forEach(function (p) {
+          var card = document.createElement("article");
+          card.className = "card";
+          card.setAttribute("data-name", normalize(p.name));
+          card.setAttribute("data-cat", p.cat);
+          var fig = document.createElement("figure");
+          var img = document.createElement("img");
+          img.src = "assets/img/" + p.img + ".jpg";
+          img.alt = p.name;
+          img.loading = "lazy";
+          fig.appendChild(img);
+          card.appendChild(fig);
+          var body = document.createElement("div");
+          body.className = "card-body";
+          var h3 = document.createElement("h3");
+          h3.textContent = p.name;
+          body.appendChild(h3);
+          var desc = document.createElement("p");
+          desc.className = "desc";
+          desc.textContent = p.desc;
+          body.appendChild(desc);
+          if (p.unit && p.price) {
+            var pr = document.createElement("p");
+            pr.className = "price";
+            pr.innerHTML = priceHTML(p.price, p.old);
+            body.appendChild(pr);
+          } else if (p.sizes && p.sizes.some(function (s) { return sizePrice(s); })) {
+            var plist = document.createElement("div");
+            plist.className = "price-list";
+            p.sizes.forEach(function (s) {
+              if (!sizePrice(s)) return;
+              var row = document.createElement("div");
+              row.className = "row";
+              var sz = document.createElement("span");
+              sz.className = "sz";
+              sz.textContent = sizeLabel(s);
+              var pv = document.createElement("span");
+              pv.innerHTML = priceHTML(sizePrice(s), s.old);
+              row.appendChild(sz);
+              row.appendChild(pv);
+              plist.appendChild(row);
+            });
+            body.appendChild(plist);
+          }
+          var ask = document.createElement("p");
+          ask.className = "ask";
+          ask.textContent = p.unit ? "Toque para pedir no WhatsApp:" : "Toque no tamanho para pedir no WhatsApp:";
+          body.appendChild(ask);
+          var portions = document.createElement("div");
+          portions.className = p.unit ? "portions single" : (p.sizes.length === 2 ? "portions two" : "portions");
+          if (p.unit) {
+            var ua = document.createElement("a");
+            ua.className = "portion";
+            ua.href = waUnitLink(p.name, p.price);
+            ua.target = "_blank";
+            ua.rel = "noopener";
+            ua.setAttribute("aria-label", "Pedir " + p.name + " pelo WhatsApp");
+            var ugs = document.createElement("span");
+            ugs.className = "g";
+            ugs.textContent = "Pedir";
+            var ulbl = document.createElement("span");
+            ulbl.className = "lbl";
+            ulbl.textContent = "WhatsApp";
+            ua.appendChild(ugs);
+            ua.appendChild(ulbl);
+            portions.appendChild(ua);
+          } else {
+            p.sizes.forEach(function (s) {
+              var a = document.createElement("a");
+              a.className = "portion";
+              a.href = waLink(p.name, s);
+              a.target = "_blank";
+              a.rel = "noopener";
+              a.setAttribute("aria-label", "Pedir " + sizeLabel(s) + " de " + p.name + " pelo WhatsApp");
+              var gs = document.createElement("span");
+              gs.className = "g";
+              gs.textContent = sizeLabel(s);
+              var lbl = document.createElement("span");
+              lbl.className = "lbl";
+              lbl.textContent = "Pedir";
+              a.appendChild(gs);
+              a.appendChild(lbl);
+              portions.appendChild(a);
+            });
+          }
+          body.appendChild(portions);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+        sec.appendChild(grid);
+        catalog.appendChild(sec);
+        sections[cat.id] = sec;
+      });
+
+      var chipDefs = [{ id: "todos", label: "Todos" }].concat(CATEGORIES);
+      chipDefs.forEach(function (c) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.textContent = c.label;
+        b.setAttribute("aria-pressed", c.id === "todos" ? "true" : "false");
+        b.setAttribute("data-cat", c.id);
+        b.addEventListener("click", function () {
+          activeCat = c.id;
+          chipsEl.querySelectorAll(".chip").forEach(function (el) {
+            el.setAttribute("aria-pressed", el.getAttribute("data-cat") === activeCat ? "true" : "false");
+          });
+          applyFilter();
+        });
+        chipsEl.appendChild(b);
+      });
+
+      function applyFilter() {
+        var anyVisible = false;
+        CATEGORIES.forEach(function (cat) {
+          var sec = sections[cat.id];
+          var catMatch = activeCat === "todos" || activeCat === cat.id;
+          var visibleInSec = 0;
+          sec.querySelectorAll(".card").forEach(function (card) {
+            var nameMatch = !query || card.getAttribute("data-name").indexOf(query) !== -1;
+            var show = catMatch && nameMatch;
+            card.style.display = show ? "" : "none";
+            if (show) visibleInSec++;
+          });
+          sec.style.display = visibleInSec > 0 ? "" : "none";
+          if (visibleInSec > 0) anyVisible = true;
+        });
+        emptyEl.classList.toggle("show", !anyVisible);
+      }
+
+      document.getElementById("search").addEventListener("input", function (e) {
+        query = normalize(e.target.value.trim());
+        applyFilter();
+      });
+    </script>
+
+    <script>
+      // ---------- Instalar o app (PWA) — robusto ----------
+      // O botão aparece SEMPRE (exceto já instalado), sem depender do
+      // beforeinstallprompt, que nem sempre dispara. Nada instala sozinho.
+      (function () {
+        var card = document.getElementById("installCard");
+        var installBtns = document.querySelectorAll(".js-install-btn");
+        var panel = document.getElementById("installPanel");
+        var closeBtn = document.getElementById("closePanel");
+        var deferredInstallEvent = null;
+
+        function isStandalone() {
+          return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+        }
+        function isIOS() {
+          var ua = window.navigator.userAgent || "";
+          return /iphone|ipad|ipod/i.test(ua) || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
+        }
+        function hideInstallUI() {
+          if (card) card.hidden = true;
+          installBtns.forEach(function (b) { b.hidden = true; });
+        }
+        function showPanel() {
+          if (!panel) return;
+          var ua = window.navigator.userAgent || "";
+          var key = isIOS() ? "ios" : /samsungbrowser/i.test(ua) ? "samsung" : /android/i.test(ua) ? "android-chrome" : "desktop";
+          panel.querySelectorAll("li[data-browser]").forEach(function (li) {
+            li.style.display = li.getAttribute("data-browser") === key ? "" : "none";
+          });
+          panel.hidden = false;
+          if (panel.scrollIntoView) panel.scrollIntoView({ block: "center" });
+        }
+
+        if (isStandalone()) { hideInstallUI(); return; }
+
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();
+          deferredInstallEvent = e;
+        });
+
+        installBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (deferredInstallEvent) {
+              deferredInstallEvent.prompt();
+              if (deferredInstallEvent.userChoice) {
+                deferredInstallEvent.userChoice.then(function (choice) {
+                  if (choice.outcome === "accepted") { hideInstallUI(); }
+                  else { showPanel(); }
+                  deferredInstallEvent = null;
+                });
+              }
+            } else {
+              showPanel();
+            }
+          });
+        });
+
+        if (closeBtn) closeBtn.addEventListener("click", function () { panel.hidden = true; });
+
+        window.addEventListener("appinstalled", function () {
+          deferredInstallEvent = null;
+          hideInstallUI();
+        });
+
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(display-mode: standalone)");
+          var onChange = function (e) { if (e.matches) hideInstallUI(); };
+          if (mq.addEventListener) mq.addEventListener("change", onChange);
+          else if (mq.addListener) mq.addListener(onChange);
+        }
+      })();
+
+      // ---------- Service worker ----------
+      if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").then(function (reg) {
+            if (reg.update) reg.update();
+          }).catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>
